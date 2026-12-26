@@ -28,6 +28,8 @@ A task is done when the change works, tests pass, and you can state in one or tw
 Load a skill only when its trigger matches the task:
 - `skills/spec-first/SKILL.md` before building anything new or vague.
 - `skills/triage/SKILL.md` to rank a list against criteria.
+- `skills/spreadsheet-data/SKILL.md` to clean or reconcile tabular data.
+- `skills/executive-writing/SKILL.md` to draft follow-ups that get answers.
 - `skills/code-review/SKILL.md` to review a change adversarially.
 - `skills/research-brief/SKILL.md` to evaluate a claim or choose between options with evidence.
 - `skills/debugging/SKILL.md` when something is broken and the cause is unknown.
