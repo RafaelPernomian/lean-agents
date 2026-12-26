@@ -1,6 +1,6 @@
 ---
 name: spec-first
-description: Use before building anything non-trivial: a feature, script, automation or document whose goal, user or done criterion is not yet explicit. Turns a vague request into a one-page SPEC.md with scope, milestones and observable acceptance checks.
+description: Use when building anything non-trivial: a feature, script, automation or document whose goal, user or done criterion is not yet explicit. Turns a vague request into a one-page SPEC.md with scope, milestones and observable acceptance checks. Do not use for a task whose goal and done criterion are already explicit, or for briefing another agent to execute a decided plan (delegation).
 ---
 
 # Spec first
@@ -28,6 +28,26 @@ description: Use before building anything non-trivial: a feature, script, automa
 ## Output
 A one-page SPEC.md: goal, users, scope in/out, stack and constraints, milestones, done criterion, open questions with owners.
 
+## Example
+Request: "build a dashboard for partnerships". The gate fires: who reads
+it, which decision does it change, what data feeds it? One question back:
+"Is this for the Monday checkpoint with leadership, or for your daily
+triage?" The answer changes everything: leadership version is five
+numbers with trend; daily version is a scored worklist. Spec written
+after that answer fits one page. Spec written before it is decoration.
+
+
+## Questions that change design
+Who uses it, and in what moment? What decision does it change? What
+data feeds it, and who owns that data? What is explicitly out? What
+does failure cost, and who notices first? What already exists that this
+must fit? What is the smallest version that proves value? When does it
+die if it does not work? Save the result from
+[templates/SPEC.md](../../templates/SPEC.md); one page means it fits a
+screen without scrolling twice, roughly 60 lines.
+
+Chains: once the spec is agreed, delegation briefs execution; do not merge the two steps.
+
 ## Pitfalls
 - Writing a spec that restates the request in longer words.
 - Acceptance checks nobody can run ("works well", "is fast").
@@ -35,7 +55,7 @@ A one-page SPEC.md: goal, users, scope in/out, stack and constraints, milestones
 - Specifying implementation detail before the outcome is agreed.
 
 ## Done when
-- SPEC.md exists and fits on one page.
-- Every milestone ends in a runnable or reviewable artifact.
-- Done criterion items are checkable by a person other than the author.
-- Open questions name who answers them.
+- SPEC.md exists with goal, users, scope, milestones and done
+  criterion, in 60 lines or fewer.
+- Out-of-scope list names at least one explicit exclusion.
+- Open questions that change design are listed, not assumed.
