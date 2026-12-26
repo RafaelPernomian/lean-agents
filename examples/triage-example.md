@@ -1,7 +1,13 @@
 # Triage example
 
-Worked example of the triage skill on a partnerships operations list.
-Data is synthetic; the method is the point.
+Worked example of the [triage skill](../skills/triage/SKILL.md) on a
+partnerships operations list. Based on a real workflow; names and values
+are synthetic. The table below is the exact output of the scorer on
+[triage-input.csv](triage-input.csv), so you can reproduce it:
+
+```bash
+python3 tools/triage.py examples/triage-input.csv --weights deadline=3,value=3,blocker=2,visibility=1 --capacity 3
+```
 
 ## Criteria, anchors and weights
 
@@ -14,15 +20,24 @@ Data is synthetic; the method is the point.
 
 ## Scored list
 
-| Item | Deadline | Value | Blocker | Visibility | Total | Next action |
-|---|---|---|---|---|---|---|
-| Invoice consent, client A | 10 | 9 | 10 | 8 | 85 | Chase client consent today, owner: me |
-| Funding proof of execution | 8 | 10 | 4 | 6 | 68 | Collect evidence pack, owner: tech lead |
-| Deal registration refused | 5 | 6 | 8 | 3 | 52 | Open refusal reason, resubmit |
-| Certification campaign | 4 | 2 | 2 | 5 | 27 | Send reminder batch Friday |
-| Dashboard polish | 0 | 0 | 0 | 2 | 2 | Backlog, no date |
+```text
+#   total   item                                    unknown
+1   94.4    Invoice consent client A                -
+2   75.6    Funding proof of execution              -
+3   57.8    Deal registration refused               -
+            --- capacity cut: below this line waits ---
+4   30.0    Certification campaign                  -
+5   28.9    Partner event swag                      deadline
+6   5.6     Dashboard polish                        visibility
 
-Total = deadline x3 + value x3 + blocker x2 + visibility x1, scaled to 100.
+Sensitivity: order is stable under 20 percent weight moves.
+```
+
+Unknown cells score at the midpoint, 5, and are flagged, never treated
+as zero. Partner event swag has no deadline recorded; it ranks fifth
+provisionally, and the flag is the reminder to go get the date before
+trusting that position. The capacity cut says the top three are this
+week's work; below the line waits without guilt or ambiguity.
 
 ## What the ranking protects
 

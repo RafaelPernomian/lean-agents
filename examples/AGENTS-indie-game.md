@@ -1,4 +1,6 @@
-# AGENTS.md (example: indie pixel art game)
+# AGENTS.md
+
+<!-- Worked example based on a real indie project pattern; details are illustrative. --> (example: indie pixel art game)
 
 ## Project
 - Goal: 2D side-scrolling cyberpunk noir pixel art game, dual protagonists, built in Godot 4.
@@ -7,7 +9,7 @@
 
 ## Commands
 - Run: open the project in Godot 4 and press F5
-- Validate assets: `python3 tools/validate.py .`
+- Validate assets: `python3 tools/check_assets.py assets --frame 32x32 --import-dir` (checker from the lean-agents repo, vendored under tools/)
 
 ## Rules
 - Final sprites are exact-size pixel art. Generated images are concept only until cleaned and approved.

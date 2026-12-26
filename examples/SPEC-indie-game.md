@@ -1,7 +1,7 @@
 # SPEC: parallax background pipeline
 
-Filled example of templates/SPEC.md from a real indie game project.
-Names and numbers are illustrative of the format, not a public roadmap.
+Worked example of templates/SPEC.md based on a real indie project
+pattern. Names and numbers are illustrative, not a public roadmap.
 
 ## Goal
 Generate, clean and import tileable parallax background layers for a 2D
@@ -37,7 +37,7 @@ Out:
 - Layers tile horizontally with no visible seam at 200% zoom.
 - Palette within the project palette or an approved extension.
 - Import settings match the preset: filter off, lossless, no mipmaps.
-- A level designer can add a layer without touching generation tools.
+- Adding a layer takes under ten minutes without touching generation tools.
 
 ## Open questions
 - Vertical tiling needed for tall levels? Owner: developer. Needed by milestone 3.
