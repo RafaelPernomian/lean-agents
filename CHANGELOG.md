@@ -10,7 +10,7 @@ Format follows Keep a Changelog. Versions follow Semantic Versioning.
 ### Added
 - Lean AGENTS.md template with quality gate and done criterion.
 - SPEC.md template: goal, users, scope, milestones, done criterion.
-- Five skills: spec-first, triage, code-review, research-brief, godot-asset-check.
+- Eight skills: spec-first, triage, code-review, research-brief, debugging, testing, delegation, godot-asset-check.
 - tools/validate.py, dependency-free validator for core budget and skill frontmatter.
 - Docs: quality gate rationale and how the three layers work.
 - Example AGENTS.md from an indie pixel art game project.

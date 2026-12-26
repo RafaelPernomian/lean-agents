@@ -19,13 +19,21 @@ lean-agents splits the difference: a core file under 100 lines, plus focused ski
 | --- | --- |
 | `templates/AGENTS.md` | The lean core template. Copy it to your project root and edit. |
 | `templates/SPEC.md` | Spec template: goal, users, stack, milestones, done criterion. |
-| `skills/spec-first/` | Interview before building. Kills generic output at the source. |
+| `skills/spec-first/` | Turn a vague request into a one-page spec before building. |
 | `skills/triage/` | Score a list against fixed criteria and return a ranking with reasons. |
-| `skills/code-review/` | Adversarial review: what breaks, what is assumed, what is untested. |
-| `skills/research-brief/` | Parallel research consolidated into one brief with divergences. |
-| `skills/godot-asset-check/` | Validate pixel art spritesheets and asset manifests for Godot. |
-| `tools/validate.py` | Checks your AGENTS.md length and every skill frontmatter. No dependencies. |
-| `examples/` | A filled AGENTS.md and SPEC.md from a real indie game project. |
+| `skills/code-review/` | Severity-ordered findings with failure scenario and concrete fix. |
+| `skills/research-brief/` | Evidence with sources and dates, claims separated from facts, verdict with flip condition. |
+| `skills/debugging/` | Reproduce, isolate, fix the cause, prove it with a regression test. |
+| `skills/testing/` | Tests that fail for the right reason and a suite people trust. |
+| `skills/delegation/` | Briefs for other agents: goal, done criterion, exclusions, escalation. |
+| `skills/godot-asset-check/` | Validate pixel art assets for Godot: grid, palette, alpha, import settings. |
+| `tools/validate.py` | Enforces the core line budget and skill structure. No dependencies, unit tested, runs in CI. |
+| `docs/` | The quality gate rationale and how the three layers work. |
+| `examples/` | Filled AGENTS.md, SPEC.md and a worked triage from real workflows. |
+
+Every skill has the same anatomy: when to use it, inputs, workflow, output,
+pitfalls and a done criterion. The validator enforces that anatomy, so a
+skill cannot quietly rot into a vague prompt.
 
 ## Quick start
 

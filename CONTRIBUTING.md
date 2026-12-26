@@ -7,14 +7,17 @@ Thanks for helping keep agent setups lean and useful.
 - One folder under `skills/`, named in kebab-case, with a `SKILL.md`.
 - Frontmatter with `name` matching the folder and a `description` that says when to use it.
 - Concrete steps, not vibes.
-- A `## Done when` section with observable checks.
+- The full anatomy: `## Use when`, `## Inputs`, `## Workflow`, `## Output`, `## Pitfalls` and `## Done when` with observable checks. The validator enforces it.
 - One real example, in the skill or under `examples/`.
 
 ## Before opening a pull request
 
 ```bash
 python3 tools/validate.py .
+python3 -m unittest discover -s tests
 ```
+
+Both must pass. CI runs the same checks on every push and pull request.
 
 Keep the core template under 100 lines. Detail belongs in skills, loaded only when needed.
 

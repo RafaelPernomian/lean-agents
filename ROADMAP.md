@@ -1,7 +1,7 @@
 # Roadmap
 
 ## v0.1: foundation (current)
-- Lean core template, SPEC template, five skills, validator, CI.
+- Lean core template, SPEC template, eight skills, validator with unit tests, CI.
 
 ## v0.2: proof of use
 - Documented real sessions: what the quality gate caught, with before and after.
