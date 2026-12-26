@@ -1,6 +1,6 @@
 ---
 name: research-brief
-description: Use when a decision needs evidence from the web, docs or community sources: tool choices, hype checks, market or technical comparisons. Separates verified facts, claims and bait, and ends in a decision-ready brief.
+description: Use when a decision needs evidence from the web, docs or community sources: tool choices, hype checks, market or technical comparisons. Separates verified facts, claims and bait, and ends in a decision-ready brief. Do not use to rank internal tasks by deadline and value (triage); this skill weighs external evidence.
 ---
 
 # Research brief
@@ -26,6 +26,25 @@ description: Use when a decision needs evidence from the web, docs or community 
 
 ## Output
 A brief with decision, criteria, evidence table (fact, source, date), claims vs verified, counterpoints, verdict and the condition that would flip it.
+
+## Source weighting
+Official docs, pricing pages and repositories outweigh press coverage,
+which outweighs creator posts, which outweigh engagement bait. A claim
+that only exists in a post with a funnel link is a lead, not evidence.
+When sources contradict, prefer the one with a date, a method and
+something to lose if wrong, and report the contradiction instead of
+averaging it away.
+
+
+## Example
+Claim: "students get ChatGPT Pro free for six months". Primary sources
+say the six-month Pro route is a program for open source maintainers,
+and the student offer was a different tier, region and deadline. Brief
+verdict: claim mixes two real offers; do not enter credentials on the
+third-party funnel page that packaged it. Flip condition: an OpenAI
+page announcing a student Pro offer with eligibility that includes you.
+
+Chains: findings feed triage criteria when the decision is a ranking.
 
 ## Pitfalls
 - Summarizing the loudest post instead of checking the claim.
