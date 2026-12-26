@@ -3,15 +3,23 @@
 All notable changes to this project are documented here.
 Format follows Keep a Changelog. Versions follow Semantic Versioning.
 
-## [Unreleased]
-
 ## [0.1.0] - 2026-12-26
 
+First public release.
+
 ### Added
-- Lean AGENTS.md template with quality gate and done criterion.
+- Lean AGENTS.md template with quality gate and done criterion, plus
+  this repository's own AGENTS.md using the same system.
 - SPEC.md template: goal, users, scope, milestones, done criterion.
-- Eight skills: spec-first, triage, code-review, research-brief, debugging, testing, delegation, godot-asset-check.
-- tools/validate.py, dependency-free validator for core budget and skill frontmatter.
-- Docs: quality gate rationale and how the three layers work.
-- Example AGENTS.md from an indie pixel art game project.
-- CI workflow running the validator and unit tests on every push and pull request.
+- Ten skills with positive and negative triggers: spec-first, triage,
+  spreadsheet-data, executive-writing, code-review, research-brief,
+  debugging, testing, delegation, and godot-asset-check as the example
+  domain skill.
+- Three dependency-free Python tools with unit tests and CI on Ubuntu
+  and Windows: tools/validate.py (structure), tools/triage.py
+  (weighted scorer), tools/check_assets.py (PNG sprite checker).
+- Docs: quality gate rationale with origin and calibration, and how
+  the three layers work, with diagram.
+- Worked examples based on real workflow patterns, synthetic data
+  labeled, including runnable example assets.
+- README in English and Brazilian Portuguese.
