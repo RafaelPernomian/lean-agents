@@ -1,6 +1,6 @@
 ---
 name: testing
-description: Use when adding or improving automated tests: choosing what to test, writing tests that fail for the right reason, and keeping the suite fast and trustworthy.
+description: Use when adding or improving automated tests: choosing what to test, writing tests that fail for the right reason, and keeping the suite fast and trustworthy. Do not use while the bug cause is unknown (debugging); a test written before the cause is known tests the symptom.
 ---
 
 # Testing
@@ -26,6 +26,23 @@ description: Use when adding or improving automated tests: choosing what to test
 
 ## Output
 Tests added with the scenarios they cover, suite runtime before and after, and any quarantined flaky tests with owner and deadline.
+
+## Choosing the level
+Unit tests for logic with branches, integration tests for contracts
+between parts you own, end-to-end only for the few paths that make or
+break the product. For scripts and data work, the equivalent of a test
+is a golden file: known input, expected output, diff on every run.
+Reconciling totals against a control figure is a test; write it as one.
+
+
+## Example
+A triage scorer ranks a CSV. Golden file test: fixed input CSV, expected
+ranking with totals, compared on every run. Edge tests beside it: empty
+criterion column, duplicate header, weight of zero, unknown cells. Each
+was a real failure mode found by adversarial review, which is where the
+best test cases come from: somebody trying to break it on purpose.
+
+Chains: after debugging finds a cause, this skill adds the regression test.
 
 ## Pitfalls
 - Tests that mirror the implementation and pass even when behavior is wrong.
