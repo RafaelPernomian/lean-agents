@@ -1,0 +1,29 @@
+name: Bug report
+description: Something in the templates, skills or tools is wrong
+title: "[bug] "
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: Include the exact command and output when a tool is involved.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+      placeholder: v0.1.0, or the commit hash
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: Agent tool and model, project type, smallest reproduction. Never paste secrets or personal data.

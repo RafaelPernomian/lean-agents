@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Questions and field reports
+    url: https://github.com/RafaelPernomian/lean-agents/issues/new
+    about: Tested a tool, or a skill produced generic output? That report is gold here.
