@@ -10,8 +10,8 @@ escritas para carregar só quando a tarefa combina com o gatilho delas,
 quando a ferramenta suporta isso.
 
 Status: v0.1, início. Uso essa estrutura nos meus fluxos com agentes;
-sessões de campo documentadas são o próximo marco, não uma afirmação
-que eu faça hoje. Esta é a versão resumida; o
+as [sessões de campo](docs/field-sessions.md) registram uso real com
+datas e limites, começando pela construção deste repositório. Esta é a versão resumida; o
 [README em inglês](README.md) é a referência completa.
 
 ## Veja funcionando
@@ -113,8 +113,9 @@ fraca está sempre liberada.
 
 - Skills são instruções, não garantias. O gatilho depende da ferramenta.
 - O quality gate pode perguntar demais se mal calibrado.
-- Ainda não há avaliações de campo. A v0.2 é sessões reais documentadas,
-  incluindo falhas.
+- Uma sessão de campo documentada até aqui, a construção deste
+  repositório; ainda sem avaliação independente. A v0.2 é sessões
+  reais fora dele.
 
 ## Contribuindo
 

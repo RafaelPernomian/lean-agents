@@ -9,7 +9,8 @@ with the rules that always apply, and small skills written to load only
 when the task matches their trigger, where the tool supports it.
 
 Status: v0.1, early. I use this structure in my own agent workflows;
-documented field sessions are the next milestone, not a claim I make yet.
+[field sessions](docs/field-sessions.md) record real use with dates
+and limits, starting with building this repository itself.
 
 ## See it work
 
@@ -123,9 +124,9 @@ them differs, and I will not claim tested what I have not tested.
 
 | Tool | AGENTS.md | Skills | Status |
 | --- | --- | --- | --- |
-| Codex | Native | Reference from AGENTS.md | Format follows the convention |
+| Codex | Native | Reference from AGENTS.md | Format follows the convention; not yet field-tested by me |
 | Claude Code | Via CLAUDE.md import or copy | `.claude/skills/` convention | Adapt paths, not yet field-tested by me |
-| Antigravity | Project rules | Reference from core file | My daily driver; field notes land in v0.2 |
+| Antigravity | Project rules | Reference from core file | My daily driver, not yet field-tested with this structure; field notes land in v0.2 |
 | Cursor, Cline | Own rules files | Reference from core file | Untested; Markdown travels, triggers may not |
 
 If you test a tool and it works or breaks, an issue with the version
@@ -156,7 +157,8 @@ assumptions is always fine. Rationale and calibration:
 - Skills are instructions, not guarantees. Triggering depends on the tool.
 - The quality gate can over-ask if calibrated badly. The doc covers when
   to proceed with a stated assumption instead.
-- No field evals yet. v0.2 is documented real sessions, including failures.
+- One documented field session so far, building this repository; no
+  independent evaluation yet. v0.2 is real sessions outside it.
 
 ## Contributing
 

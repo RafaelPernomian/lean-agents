@@ -3,6 +3,12 @@
 All notable changes to this project are documented here.
 Format follows Keep a Changelog. Versions follow Semantic Versioning.
 
+## [Unreleased]
+
+### Added
+- docs/field-sessions.md: first dated field session, building this
+  repository under its own rules, with limits stated.
+
 ## [0.1.0] - 2026-12-26
 
 First public release.
