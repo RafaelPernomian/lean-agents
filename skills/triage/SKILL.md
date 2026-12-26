@@ -1,6 +1,6 @@
 ---
 name: triage
-description: Use to rank a list of items (tasks, tickets, leads, requests, purchases) against explicit criteria instead of gut feeling. Produces a scored, auditable ordering with the reason for each position.
+description: Use when ranking a list of items (tasks, tickets, leads, requests, purchases) against explicit criteria instead of gut feeling. Produces a scored, auditable ordering with the reason for each position. Do not use to compare options on evidence quality (research-brief) or to clean the underlying data first (spreadsheet-data).
 ---
 
 # Triage by criteria
@@ -27,6 +27,28 @@ description: Use to rank a list of items (tasks, tickets, leads, requests, purch
 ## Output
 A scored table (item, criterion scores, total, next action, owner, deadline) plus the criteria, anchors and weights used, and a list of items with unknown fields.
 
+## Commands
+Score a list without mental arithmetic:
+
+```bash
+python3 tools/triage.py examples/triage-input.csv --weights deadline=3,value=3,blocker=2,visibility=1 --capacity 3
+```
+
+The scorer flags unknown cells, breaks ties deterministically and
+reports whether the order survives 20 percent weight moves. If it does
+not survive, say so in the output instead of presenting false precision.
+
+
+## Unknowns and capacity
+The scorer rates an unknown cell at the midpoint, 5, and flags it. That
+is a provisional ranking, not knowledge: an unknown in a high-weight
+criterion means go get the data before committing, because the item
+could belong at either end. Always state capacity with the ranking, how
+many items actually fit the period, and draw the cut line. A ranking
+without a cut is a wish list.
+
+Chains: evidence from research-brief feeds criteria here; the cut list goes to executive-writing.
+
 ## Pitfalls
 - Scoring with criteria invented after seeing the list.
 - Treating missing data as zero, which punishes poorly documented important work.
@@ -38,3 +60,4 @@ A scored table (item, criterion scores, total, next action, owner, deadline) plu
 - Criteria, anchors and weights are written with the output.
 - Top items have next action, owner and deadline.
 - A second person could reproduce the ranking from the inputs.
+- Capacity and cut line are stated with the ranking.
