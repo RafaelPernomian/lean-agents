@@ -73,3 +73,74 @@ a substitute for it.
 **Next session to record.** First use of the structure outside
 this repository, with the tool, version and date named, and the
 before and after kept.
+
+## 2026-12-27: Triage Board in Antigravity, first use outside this repository
+
+**Task.** Build and publish a public web version of the triage tool
+inside Google Antigravity, using this structure, on the no-cost
+Antigravity Apps starter tier. The agent was told to read AGENTS.md
+and the spec-first, triage and testing skills from this repository
+first, and to apply the quality gate before building.
+
+**What happened.** The agent reported reading AGENTS.md and the
+spec-first skill; whether it read triage and testing was asked
+and never confirmed in the record. It restated the spec in
+five lines, listed three ambiguities with defaults that did not
+change the acceptance test, then stopped at the quality gate:
+publishing required connecting Google Cloud, and it asked instead
+of scaffolding around the blocker. After connection and explicit
+terms acceptance by the maintainer, it built the page, ran the
+acceptance test, and matched the golden numbers on the first try:
+94.4, 75.6, 57.8, capacity cut after 3, 30.0, 28.9 with unknown
+deadline, 5.6 with unknown visibility, sensitivity stable. It
+published to https://triage-board.cloud.run with no billing account
+or card. Model: Gemini Neon Médio, remote execution, outside any project.
+The Antigravity version was not recorded, which the previous
+session's criterion asked for; tool and date are named, version
+is a gap in this record.
+
+**What the maintainer rejected, and what changed because of it**
+
+- Round one was correct and unusable as a showcase: a visitor
+  could not tell what the page was for, and it looked like a test
+  spreadsheet. The specification had locked the numbers and left
+  clarity and design out of the done criterion. That was a spec
+  failure, not an agent failure.
+- Round two explained itself but looked like a generic SaaS
+  template, with an editing flow that forced scroll down, edit,
+  scroll back. Over-specification produced fidelity without
+  judgment.
+- Round three gave objective, audience and quality bar without
+  dictating layout. The result had its own identity, a live
+  decision ledger beside the editor, and an unmistakable capacity
+  cut. Audit independent of the builder, inside the same directing
+agent system, still found three holes: unlabeled score
+  inputs, an audit contract promising golden values it did not
+  show, and no visible connection to this method beyond a footer
+  signature. A short correction round closed all three, including
+  a How this was built section on the page itself.
+
+**Result.** Live demonstration at https://triage-board.cloud.run,
+checked against the golden numbers after each publish by audits
+inside the same agent system. Antigravity moves from untested to field-tested in the
+compatibility table, with this session as the evidence.
+
+**Limits of this session, stated plainly**
+
+- The page is a public demonstration with synthetic data, not the
+  maintainer's daily tool. Typing every item by hand each morning
+  would cost more time than the prioritization saves. Daily use
+  belongs inside his personal agent system, where items arrive
+  extracted and scored and he only reviews. Claiming otherwise
+  would be exactly the generic overclaim this repo exists to stop.
+- One session in one tool, directed by the maintainer and audited
+  inside the same agent system. It shows the structure can be followed outside this repository
+when an agent is pointed at it; it does not prove it helps
+anyone else.
+- Known minor defects remain, recorded instead of polished away:
+  Clear deletes all items without confirmation, and renaming a
+  criterion does not update its 0/5/10 anchors. Nothing is saved
+  or exported, by design and stated on the page.
+
+**Next session to record.** A real work task where a skill or the
+gate changed the outcome, with the before and after kept.
