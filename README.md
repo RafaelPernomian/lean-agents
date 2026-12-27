@@ -126,7 +126,7 @@ them differs, and I will not claim tested what I have not tested.
 | --- | --- | --- | --- |
 | Codex | Native | Reference from AGENTS.md | Format follows the convention; not yet field-tested by me |
 | Claude Code | Via CLAUDE.md import or copy | `.claude/skills/` convention | Adapt paths, not yet field-tested by me |
-| Antigravity | Project rules | Reference from core file | My daily driver, not yet field-tested with this structure; field notes land in v0.2 |
+| Antigravity | Project rules | Reference from core file | Field-tested 2026-12-27 via prompt-referenced files, outside a project: built and published the [Triage Board demo](https://triage-board.cloud.run); native project-rules discovery not yet tested; see [field sessions](docs/field-sessions.md) |
 | Cursor, Cline | Own rules files | Reference from core file | Untested; Markdown travels, triggers may not |
 
 If you test a tool and it works or breaks, an issue with the version
@@ -157,8 +157,8 @@ assumptions is always fine. Rationale and calibration:
 - Skills are instructions, not guarantees. Triggering depends on the tool.
 - The quality gate can over-ask if calibrated badly. The doc covers when
   to proceed with a stated assumption instead.
-- One documented field session so far, building this repository; no
-  independent evaluation yet. v0.2 is real sessions outside it.
+- Two documented field sessions so far, building this repository and
+  the Triage Board demo in Antigravity; no independent evaluation yet.
 
 ## Contributing
 
