@@ -3,9 +3,11 @@
 
 Standard library only: reads PNG headers directly, no Pillow needed.
 Checks per file: valid PNG signature, dimensions divisible by the frame
-size, alpha channel present (color type 4 or 6, or a tRNS chunk), and
-naming in kebab-case. With --import-dir, also checks that a matching
-.import file exists next to each asset, as Godot generates on import.
+size, alpha channel present (color type 4 or 6, or a tRNS chunk),
+decompressed IDAT length matching the IHDR geometry (each scanline is
+one filter byte plus its packed pixel bytes; Adam7 passes counted
+separately), and naming in kebab-case. With --import-dir, also
+checks that a matching .import file exists next to each asset, as Godot generates on import.
 
 Example:
     python3 tools/check_assets.py assets/characters --frame 32x32
@@ -26,6 +28,32 @@ COLOR_TYPES = {0: "grayscale", 2: "rgb", 3: "palette", 4: "grayscale+alpha", 6: 
 KEBAB_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*\.png$")
 
 
+CHANNELS = {0: 1, 2: 3, 3: 1, 4: 2, 6: 4}
+# Adam7 pass origins and steps: (x_start, y_start, x_step, y_step).
+ADAM7 = ((0, 0, 8, 8), (4, 0, 8, 8), (0, 4, 4, 8), (2, 0, 4, 4),
+         (0, 2, 2, 4), (1, 0, 2, 2), (0, 1, 1, 2))
+
+
+def expected_raw_length(width, height, color_type, bit_depth, interlace):
+    """Bytes a valid IDAT stream decompresses to, filter bytes included."""
+    bits_per_pixel = CHANNELS[color_type] * bit_depth
+
+    def pass_bytes(pass_w, pass_h):
+        if pass_w <= 0 or pass_h <= 0:
+            return 0
+        row = (pass_w * bits_per_pixel + 7) // 8
+        return pass_h * (1 + row)
+
+    if not interlace:
+        return pass_bytes(width, height)
+    total = 0
+    for x_start, y_start, x_step, y_step in ADAM7:
+        pass_w = (width - x_start + x_step - 1) // x_step if width > x_start else 0
+        pass_h = (height - y_start + y_step - 1) // y_step if height > y_start else 0
+        total += pass_bytes(pass_w, pass_h)
+    return total
+
+
 def read_png_header(path):
     """Parse PNG chunks with CRC and structural validation.
 
@@ -37,7 +65,7 @@ def read_png_header(path):
         data = handle.read()
     if not data.startswith(PNG_SIGNATURE):
         raise ValueError("not a PNG file")
-    width = height = color_type = bit_depth = None
+    width = height = color_type = bit_depth = interlace = None
     has_trns = seen_idat = seen_iend = seen_plte = False
     trns_length = 0
     plte_entries = 0
@@ -80,7 +108,8 @@ def read_png_header(path):
             color_type = data[offset + 17]
             if data[offset + 18] != 0 or data[offset + 19] != 0:
                 raise ValueError("invalid PNG: compression and filter must be 0")
-            if data[offset + 20] not in (0, 1):
+            interlace = data[offset + 20]
+            if interlace not in (0, 1):
                 raise ValueError("invalid PNG: interlace must be 0 or 1")
         elif chunk == b"PLTE":
             seen_plte = True
@@ -131,10 +160,40 @@ def read_png_header(path):
     if has_trns and color_type == 3 and trns_length > plte_entries:
         raise ValueError("invalid PNG: tRNS longer than PLTE")
     if seen_idat:
+        expected = expected_raw_length(width, height, color_type,
+                                       bit_depth, interlace)
         try:
-            zlib.decompress(idat_data)
+            # Count in fixed blocks and discard them. The expected
+            # length comes from the file header, so storing the whole
+            # output would let a crafted header force a huge
+            # allocation from a tiny compressed stream.
+            stream = zlib.decompressobj()
+            total = 0
+            pending = idat_data
+            while True:
+                block = stream.decompress(pending, 65536)
+                total += len(block)
+                # Stop at end of stream: feeding unconsumed_tail back
+                # into a finished stream repeats forever, because
+                # decompress returns empty and keeps the tail.
+                if total > expected or stream.eof or not block:
+                    break
+                pending = stream.unconsumed_tail
+                if not pending:
+                    break
+            if total == expected and (not stream.eof or stream.unused_data):
+                raise ValueError(
+                    "corrupt PNG: IDAT stream is truncated or has trailing data")
         except zlib.error:
             raise ValueError("corrupt PNG: IDAT data does not decompress")
+        if total != expected:
+            shown = f"more than {expected}" if total > expected else str(total)
+            unit = "byte" if total == 1 else "bytes"
+            raise ValueError(
+                f"corrupt PNG: decompressed IDAT is {shown} {unit}, "
+                f"expected {expected} for {width}x{height} "
+                f"color type {color_type} bit depth {bit_depth}"
+                + (" interlaced" if interlace else ""))
     if color_type == 3 and not seen_plte:
         raise ValueError("palette PNG without PLTE chunk")
     if not seen_idat:
