@@ -10,12 +10,16 @@ import check_assets  # noqa: E402
 import triage  # noqa: E402
 
 
-def png_bytes(width, height, color_type):
+def png_bytes(width, height, color_type, raw=None):
     def chunk(kind, data):
         body = kind + data
         return struct.pack(">I", len(data)) + body + struct.pack(">I", zlib.crc32(body))
     ihdr = struct.pack(">IIBBBBB", width, height, 8, color_type, 0, 0, 0)
-    return b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", ihdr) + chunk(b"IDAT", zlib.compress(b"\x00")) + chunk(b"IEND", b"")
+    if raw is None:
+        channels = {0: 1, 2: 3, 3: 1, 4: 2, 6: 4}[color_type]
+        raw = b"".join(b"\x00" + b"\x00" * (width * channels)
+                       for _ in range(height))
+    return b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", ihdr) + chunk(b"IDAT", zlib.compress(raw)) + chunk(b"IEND", b"")
 
 
 class TriageTest(unittest.TestCase):
@@ -132,6 +136,92 @@ class CheckAssetsHardeningTest(unittest.TestCase):
 
     def test_frame_zero_rejected_by_cli(self):
         self.assertEqual(check_assets.main([".", "--frame", "0x32"]), 1)
+
+
+class DecompressedLengthTest(unittest.TestCase):
+    def write_raw(self, root, raw, width=128, height=32, color_type=6):
+        path = os.path.join(root, "hero-idle.png")
+        with open(path, "wb") as handle:
+            handle.write(png_bytes(width, height, color_type, raw=raw))
+        return path
+
+    def test_short_idat_rejected(self):
+        # Regression: a 128x32 RGBA header with 1 decompressed byte used
+        # to pass every check.
+        with tempfile.TemporaryDirectory() as root:
+            path = self.write_raw(root, b"\x00")
+            problems = check_assets.check_file(path, 32, 32, False)
+            self.assertTrue(any("decompressed IDAT" in p for p in problems))
+
+    def test_long_idat_rejected(self):
+        with tempfile.TemporaryDirectory() as root:
+            raw = b"".join(b"\x00" + b"\x00" * (32 * 4) for _ in range(33))
+            path = self.write_raw(root, raw, width=32, height=32)
+            problems = check_assets.check_file(path, 32, 32, False)
+            self.assertTrue(any("decompressed IDAT" in p for p in problems))
+
+    def test_expected_raw_length_geometry(self):
+        # 8-bit RGBA: 32 rows of 1 + 128*4 bytes.
+        self.assertEqual(
+            check_assets.expected_raw_length(128, 32, 6, 8, 0), 32 * 513)
+        # 1-bit grayscale packs 8 pixels per byte: 32 rows of 1 + 4.
+        self.assertEqual(
+            check_assets.expected_raw_length(32, 32, 0, 1, 0), 32 * 5)
+        # Interlacing adds a filter byte per pass row, so the total
+        # grows for a frame-sized sprite.
+        # Adam7 exact value for an odd size, verified by enumerating
+        # pass coordinates independently of the pass table.
+        self.assertEqual(
+            check_assets.expected_raw_length(33, 17, 6, 8, 1), 2278)
+
+    def test_max_dimensions_fail_cleanly(self):
+        # Regression: expected length overflowed C ssize_t when passed
+        # to decompress, crashing the whole scan with a traceback.
+        with tempfile.TemporaryDirectory() as root:
+            path = os.path.join(root, "huge.png")
+            def chunk(kind, data):
+                body = kind + data
+                return struct.pack(">I", len(data)) + body + struct.pack(">I", zlib.crc32(body))
+            ihdr = struct.pack(">IIBBBBB", 2147483647, 2147483647, 16, 6, 0, 0, 0)
+            with open(path, "wb") as handle:
+                handle.write(b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", ihdr)
+                             + chunk(b"IDAT", zlib.compress(b"\x00"))
+                             + chunk(b"IEND", b""))
+            problems = check_assets.check_file(path, 32, 32, False)
+            self.assertTrue(any("decompressed IDAT" in p for p in problems))
+
+    def test_large_header_compressible_idat_counted_not_stored(self):
+        # 2048x2048 RGBA expects about 16 MB decompressed; a tiny
+        # compressed stream of zeros reaches it. Counting in blocks
+        # must accept the length without storing the output, and a
+        # short stream must fail cleanly.
+        with tempfile.TemporaryDirectory() as root:
+            expected = check_assets.expected_raw_length(2048, 2048, 6, 8, 0)
+            path = self.write_raw(root, b"\x00" * expected,
+                                  width=2048, height=2048)
+            self.assertEqual(check_assets.check_file(path, 32, 32, False), [])
+            path = self.write_raw(root, b"\x00" * 1000,
+                                  width=2048, height=2048)
+            problems = check_assets.check_file(path, 32, 32, False)
+            self.assertTrue(any("decompressed IDAT" in p for p in problems))
+
+    def test_trailing_data_at_block_boundary_rejected(self):
+        # Regression: a stream ending exactly on a 64 KiB block
+        # boundary with trailing bytes hung the counting loop forever.
+        # 511x256 grayscale expects exactly 131072 decompressed bytes.
+        with tempfile.TemporaryDirectory() as root:
+            for width, height, color_type in ((511, 256, 0), (2048, 2048, 6)):
+                path = os.path.join(root, "trailing.png")
+                def chunk(kind, data):
+                    body = kind + data
+                    return struct.pack(">I", len(data)) + body + struct.pack(">I", zlib.crc32(body))
+                ihdr = struct.pack(">IIBBBBB", width, height, 8, color_type, 0, 0, 0)
+                idat = zlib.compress(b"\x00" * 131072) + b"junk"
+                with open(path, "wb") as handle:
+                    handle.write(b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", ihdr)
+                                 + chunk(b"IDAT", idat) + chunk(b"IEND", b""))
+                problems = check_assets.check_file(path, 32, 32, False)
+                self.assertTrue(problems, (width, height, color_type))
 
 
 if __name__ == "__main__":

@@ -8,6 +8,17 @@ Format follows Keep a Changelog. Versions follow Semantic Versioning.
 ### Added
 - docs/field-sessions.md: first dated field session, building this
   repository under its own rules, with limits stated.
+- docs/field-sessions.md: second dated field session, Triage Board
+  built in Antigravity, with limits stated. README compatibility
+  table marks Antigravity field-tested 2026-12-27.
+
+### Fixed
+- tools/check_assets.py: a PNG whose IDAT decompresses to the wrong
+  length for its IHDR geometry now fails. Before, a 128x32 RGBA
+  header with a single decompressed byte passed every check.
+  Decompressed bytes are counted in fixed blocks and discarded,
+  so a crafted header cannot force a huge allocation.
+  Test suite: 40 to 46 tests.
 
 ## [0.1.0] - 2026-12-26
 
